@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this work or its formalization, please cite it as below."
+title: "A Six-Map Planar Self-Affine Set Without Box Dimension"
+version: "1.0.0"
+type: software
+authors:
+  - given-names: "Linh V. H."
+    family-names: "Le"
+    orcid: "https://orcid.org/0009-0009-4743-5806"
+abstract: "We construct an explicit six-map dyadic iterated function system of invertible affine contractions in R^2 whose attractor F subset [0,2] x [0,1] satisfies lower_dim_B(F) <= 9/8 < 8/7 <= upper_dim_B(F). In particular, the box dimension of F does not exist, answering Open Question 1.4 of Amlan Banaji (arXiv:2612.11237) in the negative. Lifting the same six maps into R^3 by a rapid one-dimensional Cantor contraction yields a six-map strongly separated self-affine set with lower_dim_B <= 227/200 < 8/7 <= upper_dim_B, answering Banaji's Open Question 1.5 in the negative as well."
+license: "Apache-2.0"
+repository-code: "https://github.com/linh-math-proofs/banaji-2612-11237-o2bbe42f2"
+date-released: "2026-12-12"
+doi: "10.5281/zenodo.25038194"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25038194"
+    description: "Zenodo Concept DOI (always resolves to the latest version)"
+keywords:
+  - "mathematics"
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+  - "self-affine set"
+  - "iterated function system"
+  - "lower box dimension"
+  - "upper box dimension"
+  - "strong separation condition"
+  - "planar fractals"
+references:
+  - type: article
+    title: "Self-affine sets with distinct lower and upper box dimensions"
+    authors:
+      - given-names: "Amlan"
+        family-names: "Banaji"
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2612.11237"
+        description: "arXiv identifier of the source problem"
+    url: "https://arxiv.org/abs/2612.11237"
