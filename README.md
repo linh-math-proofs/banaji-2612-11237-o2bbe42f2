@@ -8,6 +8,7 @@
 We construct an explicit six-map dyadic iterated function system of invertible affine contractions in R^2 whose attractor F subset [0,2] x [0,1] satisfies lower_dim_B(F) <= 9/8 < 8/7 <= upper_dim_B(F). In particular, the box dimension of F does not exist, answering Open Question 1.4 of Amlan Banaji (arXiv:2612.11237) in the negative. Lifting the same six maps into R^3 by a rapid one-dimensional Cantor contraction yields a six-map strongly separated self-affine set with lower_dim_B <= 227/200 < 8/7 <= upper_dim_B, answering Banaji's Open Question 1.5 in the negative as well.
 
 - **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom in any proof module (`Defs.lean`, `Solution.lean`, and helper modules); `Challenge.lean` holds `sorry` stubs by design as the challenge specification.
+- **Versions.** Lean `v4.35.0` (`leanprover/lean4:v4.35.0`) and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
 - **Size.** 6 Lean modules (3,085 lines total), including the 111-line standalone specification [`Challenge.lean`](Challenge.lean).
 
 ## What is proved
@@ -54,13 +55,15 @@ See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module 
 ## How to verify
 
 **Prerequisites:**
-- **Lean / elan:** Install [elan](https://github.com/leanprover/elan) (automatically selects `v4.35.0` from `lean-toolchain`). Allow ~7 GB of disk space for the prebuilt Mathlib `.olean` cache.
+- **Lean / elan:** Install [elan](https://github.com/leanprover/elan) (automatically selects `leanprover/lean4:v4.35.0` from `lean-toolchain`). Allow ~7 GB of disk space for the prebuilt Mathlib `.olean` cache.
 - **Comparator (optional full replay):** On Linux, `lake comparator --paranoid` uses `bubblewrap` (`bwrap`, e.g. `sudo apt install bubblewrap`).
 - **Python 3.10+:** Standard library only (no third-party packages required).
 
 ```bash
 git clone https://github.com/linh-math-proofs/banaji-2612-11237-o2bbe42f2
 cd banaji-2612-11237-o2bbe42f2
+lake exe cache get   # fetch prebuilt Mathlib .olean files
+lake build
 lake env lean --stdin <<< $'import Solution\n#print axioms Banaji2612.main_target'
 lake comparator --paranoid   # independent kernel & spec-equivalence check (Linux + bwrap)
 python3 scripts/verify_alt.py
@@ -78,6 +81,7 @@ python3 scripts/verify_alt.py
 | [`IFS.lean`](IFS.lean), [`LowerDim.lean`](LowerDim.lean), [`UpperDim.lean`](UpperDim.lean) | Supporting Lean 4 proof modules |
 | [`comparator.json`](comparator.json) | Comparator target declarations and permitted axiom list |
 | [`formalization.yaml`](formalization.yaml) | Machine-readable formalization metadata (Palomar / Mathlib initiative schema v0.4) |
+| `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | Pinned Lean toolchain and Mathlib dependency versions |
 | [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) | Human review guide: verbatim specification, module map, anti-cheating scan, and trust base |
 | [`scripts/verify_alt.py`](scripts/verify_alt.py) | Independent standalone verification script(s) |
 | [`CITATION.cff`](CITATION.cff), [`LICENSE`](LICENSE) | Citation metadata and Apache-2.0 license |
@@ -85,8 +89,8 @@ python3 scripts/verify_alt.py
 ## Trust base
 
 You trust:
-- the Lean `4` kernel;
-- Mathlib and its pinned dependencies in `lake-manifest.json`;
+- the Lean `v4.35.0` kernel;
+- Mathlib (`56a005855ea1`) and its pinned dependencies in `lake-manifest.json`;
 - [`Challenge.lean`](Challenge.lean) (or the top-level theorem statements) and the Mathlib definitions it uses.
 
 All proof modules are compiled from source and checked by Lean's kernel.
