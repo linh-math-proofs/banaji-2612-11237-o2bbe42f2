@@ -1,6 +1,6 @@
-# Review guide: A Six-Map Planar Self-Affine Set Without Box Dimension
+# Review guide: A Planar Self-Affine Set with Unequal Lower and Upper Box Dimensions
 
-This guide is for human readers auditing the formalization on GitHub without installing Lean. The accompanying mathematical exposition is in [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf).
+This guide is for human readers auditing the formalization on GitHub without installing Lean. The accompanying mathematical exposition (which also presents a prose-only six-map planar instantiation and strongly separated R^3 lift) is in [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf).
 
 - **Permanent archive (Zenodo Concept DOI):** [https://doi.org/10.5281/zenodo.25038194](https://doi.org/10.5281/zenodo.25038194)
 - **Source problem:** [arXiv:2612.11237](https://arxiv.org/abs/2612.11237)

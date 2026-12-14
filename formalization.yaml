@@ -2,8 +2,8 @@
 version: "v0.4"
 
 project:
-  name: "A Six-Map Planar Self-Affine Set Without Box Dimension"
-  description: "We construct an explicit six-map dyadic iterated function system of invertible affine contractions in R^2 whose attractor F subset [0,2] x [0,1] satisfies lower_dim_B(F) <= 9/8 < 8/7 <= upper_dim_B(F). In particular, the box dimension of F does not exist, answering Open Question 1.4 of Amlan Banaji (arXiv:2612.11237) in the negative. Lifting the same six maps into R^3 by a rapid one-dimensional Cantor contraction yields a six-map strongly separated self-affine set with lower_dim_B <= 227/200 < 8/7 <= upper_dim_B, answering Banaji's Open Question 1.5 in the negative as well."
+  name: "A Planar Self-Affine Set with Unequal Lower and Upper Box Dimensions"
+  description: "We formalize in Lean a proof that there exists a planar self-affine set F subset R^2 whose lower and upper box dimensions are unequal (so its box dimension does not exist), answering Open Question 1.4 of Amlan Banaji (arXiv:2612.11237) in the negative. The Lean-verified construction instantiates a mixed-dominance upper-triangular planar iterated function system of invertible affine contractions at parameters (alpha = 4, M = 64) with a Liouville shift parameter, whose attractor satisfies lower_dim_B(F) <= 31/24 < 4/3 <= upper_dim_B(F). In addition, the companion research note (prose-only, not formalized in Lean) presents a streamlined six-map dyadic planar instantiation with lower_dim_B(F) <= 9/8 < 8/7 <= upper_dim_B(F) and lifts those six maps into R^3 by a rapid one-dimensional Cantor contraction to obtain a strongly separated self-affine set with lower_dim_B <= 227/200 < 8/7 <= upper_dim_B, answering Banaji's Open Question 1.5 in the negative."
   authors:
     - "Linh V. H. Le"
   license: "Apache-2.0"
@@ -22,7 +22,7 @@ sources:
     type: "original-proof"
     location: "https://github.com/linh-math-proofs/banaji-2612-11237-o2bbe42f2/blob/main/RESEARCH_NOTE.pdf"
     relationship: "other"
-    note: "Accompanying self-contained mathematical note RESEARCH_NOTE.pdf at repository root."
+    note: "Accompanying prose research note RESEARCH_NOTE.pdf at repository root (presents a streamlined six-map planar example and strongly separated R^3 lift; the Lean formalization proves the planar negative resolution via an (alpha = 4, M = 64) planar IFS)."
     license: "Apache-2.0"
   - title: "Self-affine sets with distinct lower and upper box dimensions"
     authors:
@@ -31,7 +31,7 @@ sources:
     type: "paper"
     location: "https://arxiv.org/abs/2612.11237"
     relationship: "background"
-    note: "Open Question 1.4 (label q:plane) in Section 1.4 asks whether the box dimension of every self-affine set in R^2 exists; Open Question 1.5 (label q:ssc) asks whether the box dimension of every strongly separated self-affine set in R^3 exists. Both are answered in the negative."
+    note: "Open Question 1.4 (label q:plane) in Section 1.4 asks whether the box dimension of every self-affine set in R^2 exists (answered negatively in both the Lean formalization and the companion research note); Open Question 1.5 (label q:ssc) asks whether the box dimension of every strongly separated self-affine set in R^3 exists (answered negatively in the companion research note only)."
     license: "unknown"
 
 related_formalizations: []
@@ -73,7 +73,7 @@ review:
 alignment:
   namespace: "Banaji2612"
   statements:
-    - source: "A Six-Map Planar Self-Affine Set Without Box Dimension"
+    - source: "Negative resolution of Banaji Open Question 1.4: a planar self-affine set can have unequal lower and upper box dimensions"
       lean: "Banaji2612.main_target"
       module: "Challenge"
       status: "proved"
