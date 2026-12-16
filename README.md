@@ -1,11 +1,19 @@
 # A Planar Self-Affine Set with Unequal Lower and Upper Box Dimensions
 
+[![Palomar Mechanical Preflight](https://github.com/linh-math-proofs/banaji-2612-11237-o2bbe42f2/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/linh-math-proofs/banaji-2612-11237-o2bbe42f2/actions/workflows/palomar-preflight.yml)
+
 **Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
-**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.25038194](https://doi.org/10.5281/zenodo.25038194)  
+**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.25033795](https://doi.org/10.5281/zenodo.25033795)  
 **Source Problem:** [arXiv:2612.11237](https://arxiv.org/abs/2612.11237)  
 **Read:** [Overview](OVERVIEW.pdf) · [Research Note](RESEARCH_NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md)
 
-We formalize in Lean a proof that there exists a planar self-affine set $F \subset \mathbb{R}^2$ whose lower and upper box dimensions are unequal (so its box dimension does not exist), answering Open Question 1.4 of Amlan Banaji (arXiv:2612.11237) in the negative. The Lean-verified construction instantiates a mixed-dominance upper-triangular planar iterated function system of invertible affine contractions at parameters $(\alpha = 4, M = 64)$ with a Liouville shift parameter, whose attractor satisfies $\underline{\dim}_B(F) \le 31/24 < 4/3 \le \overline{\dim}_B(F)$. In addition, the companion research note ([`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf), prose-only, not formalized in Lean) presents a streamlined six-map dyadic planar instantiation with $\underline{\dim}_B(F) \le 9/8 < 8/7 \le \overline{\dim}_B(F)$ and lifts those six maps into $\mathbb{R}^3$ by a rapid one-dimensional Cantor contraction to obtain a strongly separated self-affine set with $\underline{\dim}_B \le 227/200 < 8/7 \le \overline{\dim}_B$, answering Banaji's Open Question 1.5 in the negative.
+## Quick Idea (Overview)
+
+[![Research Overview](OVERVIEW.png)](OVERVIEW.pdf)
+
+**Download:** [Overview PDF](https://github.com/linh-math-proofs/banaji-2612-11237-o2bbe42f2/raw/main/OVERVIEW.pdf) · [Research Note PDF](https://github.com/linh-math-proofs/banaji-2612-11237-o2bbe42f2/raw/main/RESEARCH_NOTE.pdf) · [Preview PDFs on Zenodo](https://doi.org/10.5281/zenodo.25033795)
+
+We formalize in Lean a proof that there exists a planar self-affine set F subset R^2 whose lower and upper box dimensions are unequal (so its box dimension does not exist), answering Open Question 1.4 of Amlan Banaji (arXiv:2612.11237) in the negative. The Lean-verified construction instantiates a mixed-dominance upper-triangular planar iterated function system of invertible affine contractions at parameters (alpha = 4, M = 64) with a Liouville shift parameter, whose attractor satisfies lower_dim_B(F) <= 31/24 < 4/3 <= upper_dim_B(F). In addition, the companion research note (prose-only, not formalized in Lean) presents a streamlined six-map dyadic planar instantiation with lower_dim_B(F) <= 9/8 < 8/7 <= upper_dim_B(F) and lifts those six maps into R^3 by a rapid one-dimensional Cantor contraction to obtain a strongly separated self-affine set with lower_dim_B <= 227/200 < 8/7 <= upper_dim_B, answering Banaji's Open Question 1.5 in the negative.
 
 - **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom in any proof module (`Defs.lean`, `Solution.lean`, and helper modules); `Challenge.lean` holds `sorry` stubs by design as the challenge specification.
 - **Versions.** Lean `v4.35.0` (`leanprover/lean4:v4.35.0`) and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
@@ -112,7 +120,7 @@ Citation metadata is also provided in [`CITATION.cff`](CITATION.cff):
   author       = {Linh V. H. Le},
   title        = {A Planar Self-Affine Set with Unequal Lower and Upper Box Dimensions},
   year         = {2026},
-  doi          = {10.5281/zenodo.25038194},
-  url          = {https://doi.org/10.5281/zenodo.25038194}
+  doi          = {10.5281/zenodo.25033795},
+  url          = {https://doi.org/10.5281/zenodo.25033795}
 }
 ```
