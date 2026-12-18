@@ -1,9 +1,10 @@
-# A Six-Map Planar Self-Affine Set Without Box Dimension
+# A Planar Self-Affine Set with Unequal Lower and Upper Box Dimensions
 
 - **Author:** Linh V. H. Le (`Unaffiliated, USA`, ORCID `0009-0009-4743-5806`)
 - **Repository:** <https://github.com/linh-math-proofs/banaji-2612-11237-o2bbe42f2>
 - **Source problem:** arXiv:2612.11237
-- **Zenodo DOI:** <https://doi.org/10.5281/zenodo.25038194>
+- **Zenodo DOI:** <https://doi.org/10.5281/zenodo.25033795>
+- **Palomar Registry (Lean-verified):** [PALOMAR-2026-12-18-000116](https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000116&version=1)
 - **Canonical files:** [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf) · [`RESEARCH_NOTE.tex`](RESEARCH_NOTE.tex) · [`CITATION.cff`](CITATION.cff)
 
 ---
@@ -283,7 +284,7 @@ In $\R^3$, the common diagonal matrix used in~\cite{Banaji26}, namely $\operator
 
 ## Verification and Acknowledgments
 
-The language model Gemini 4 Neon did the heavy lifting on both the proof and the prose; the author claims no mastery of the subject. A computer-checked Lean proof of the main result is archived at <https://doi.org/10.5281/zenodo.25038194>.
+The language model Gemini 4 Neon did the heavy lifting on both the proof and the prose; the author claims no mastery of the subject. A computer-checked Lean proof of the main result is archived at <https://doi.org/10.5281/zenodo.25038194>. The formalization is independently verified and registered in the Palomar Registry (`PALOMAR-2026-12-18-000116`, <https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000116&version=1>).
 
 ## References
 

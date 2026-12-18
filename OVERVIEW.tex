@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks,
+  pdftitle={Overview: A Six-Map Planar Self-Affine Set Without Box Dimension},
+  pdfauthor={Linh V. H. Le}]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ubdim}{\overline{\dim}_{\mathrm{B}}}
+\newcommand{\lbdim}{\underline{\dim}_{\mathrm{B}}}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries A Six-Map Planar Self-Affine Set Without Box Dimension}\\[4pt]
+  {\normalsize Linh V. H. Le \quad $\cdot$ \quad Overview of \emph{Research Note} on Banaji's Open Questions~1.4--1.5 (\texttt{arXiv:2612.11237})}
+\end{center}
+
+\hrule
+\medskip
+
+\textbf{Result.}
+With the binary Liouville parameter $t = \sum_{j=1}^{\infty} 2^{-j!}$, the six invertible affine contractions on $\R^2$ given for $a, b, d \in \{0, 1\}$ by
+\[
+  F_{a,b}(x, y) = \left(\frac{x + a + tb}{2}, \, \frac{y}{64}\right), \qquad
+  G_d(x, y) = \left(\frac{x + 127 y + 128 d}{256}, \, \frac{y + d}{2}\right)
+\]
+generate a planar self-affine attractor $F \subset [0, 2] \times [0, 1]$ with
+\[
+  \lbdim(F) \le \frac{9}{8} < \frac{8}{7} \le \ubdim(F).
+\]
+Hence the box dimension of $F$ fails to exist, settling Banaji's Open Question~1.4 in the negative. Appending a third coordinate $z \mapsto 2^{-300} z + i/8$ ($0 \le i \le 5$) yields a six-map strongly separated attractor $\widetilde{F} \subset \R^3$ with $\lbdim(\widetilde{F}) \le \frac{227}{200} < \frac{8}{7} \le \ubdim(\widetilde{F})$, settling Open Question~1.5 simultaneously.
+
+\textbf{The planar barrier.}
+Banaji's $\R^3$ example (\texttt{arXiv:2612.11237}, Theorem~1.2) uses one common linear part $\operatorname{diag}(2^{-5}, 2^{-5}, 2^{-10})$, relying on its two-dimensional slow eigenspace to separate horizontal Liouville translations from transversal shifts. In $\R^2$, any non-conformal diagonal matrix has only a one-dimensional slow eigenspace, leaving no room for two independent slow directions.
+
+\textbf{Key mechanism: opposite diagonal dominance along a shared eigenline.}
+The linear parts $A_F$ of $F_{a,b}$ and $A_G$ of $G_d$ both fix the horizontal line $\R e_1$, but with reversed contraction hierarchies: $A_F$ contracts $\R e_1$ slowly ($2^{-1} > 2^{-6}$), while $A_G$ contracts $\R e_1$ sharply ($2^{-8} < 2^{-1}$) and shears the diagonal $y = x$ onto itself. Thus outer $G$-maps applied after $F$-maps ($G \circ F$, i.e., $G$ preceding $F$ in the composition word) crush $F$'s horizontal shifts by $2^{-8}$, whereas $F$-maps applied after $G$-maps ($F \circ G$) leave $F$'s shifts uncrushed at scale $2^{-1}$, enforcing a one-way phase order across Liouville scales:
+
+\begin{center}
+\begin{tikzpicture}[
+  >=Stealth,
+  panel/.style={
+    draw,
+    thick,
+    rounded corners=5pt,
+    fill=gray!6,
+    text width=6.2cm,
+    minimum height=3.15cm,
+    align=center,
+    inner sep=8pt,
+    font=\small
+  }
+]
+  \node[panel] (left) at (-4.0, 0) {%
+    \textbf{Resonance scale $r_n = \tfrac{1}{4}\,2^{-7 n!}$}\\[5pt]
+    Iterate $G_d$ $6n!$ times to populate $2^{6n!}$ dyadic points on the diagonal.\\[3pt]
+    Apply $n!$ maps $F_{a,b}$ to spread them into $2^{8n!}$ points at pairwise gap $\ge \tfrac{3}{4}\,2^{-7 n!}$.\\[3pt]
+    Pigeonhole covering $\implies \ubdim(F) \ge \tfrac{8}{7}$.
+  };
+
+  \node[panel] (right) at (4.0, 0) {%
+    \textbf{Off-resonance scale $\rho_n = 2^{-\frac{1}{2}(n+1)!}$}\\[5pt]
+    Stop words once cylinder vertical height drops below $\rho_n$.\\[3pt]
+    Truncating $t$ at depth $n$ collapses prefix $F$-shifts onto a sparse rational grid.\\[3pt]
+    Geometric mean + binomial cancel $\implies \lbdim(F) \le \tfrac{9}{8}$.
+  };
+
+  \draw[->, very thick] ([xshift=6pt, yshift=5pt]left.east) -- ([xshift=-6pt, yshift=5pt]right.west);
+  \draw[<-, very thick] ([xshift=6pt, yshift=-5pt]left.east) -- ([xshift=-6pt, yshift=-5pt]right.west);
+\end{tikzpicture}
+\end{center}
+
+\textbf{Trust boundary and verification.}
+The proof of the six-map bounds is completely self-contained and elementary, invoking only Hutchinson's attractor theorem, Cauchy--Schwarz, the pigeonhole principle, and Bernoulli's inequality (with a remark describing a five-map refinement that meets the structural floor of the rational resonance-and-diagonal architecture). A computer-checked Lean proof establishing the negative answer to Open Question~1.4 under standard axioms only is archived at \url{https://doi.org/10.5281/zenodo.25038194}, using an earlier parameter instantiation of the same mixed-dominance upper-triangular construction. Palomar Registry: \href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000116&version=1}{\texttt{PALOMAR-2026-12-18-000116}}.
+
+\end{document}
